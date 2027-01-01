@@ -13,7 +13,7 @@ body:
     attributes:
       label: Versions
       description: Home Assistant, LocalThings and LocalThings Energy versions only.
-      placeholder: HA 2026.12.4 / LocalThings 0.45.0 / Energy 0.1.0-alpha.9.1
+      placeholder: HA 2026.12.4 / LocalThings 0.45.0 / Energy 0.1.0-alpha.9.2
     validations:
       required: true
   - type: input

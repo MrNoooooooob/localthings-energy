@@ -35,7 +35,7 @@ def require(condition, label):
 require([x.name for x in (ROOT / "custom_components").iterdir() if x.is_dir()] == [DOMAIN],
         "Expected exactly one integration directory")
 for rel in ("README.md", "hacs.json", "SECURITY.md", "CONTRIBUTING.md",
-            "LICENSE", "docs/release-notes-alpha.9.1.md",
+            "LICENSE", "docs/release-notes-alpha.9.2.md",
             ".github/workflows/tests.yml", ".github/workflows/validate.yml",
             ".github/ISSUE_TEMPLATE/bug_report.yml", ".github/ISSUE_TEMPLATE/compatibility.yml"):
     require((ROOT / rel).is_file(), f"Missing {rel}")

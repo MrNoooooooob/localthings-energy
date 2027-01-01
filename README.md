@@ -4,7 +4,7 @@
 
 Local energy observations for Samsung TVs that are already configured in [LocalThings](https://github.com/mbillow/localthings) in Home Assistant.
 
-**Alpha 9.1 — community pre-release preparation.** Independent extension; not an official product of LocalThings or Samsung. This source package is prepared for review, not yet published or available through HACS. [Deutsch](docs/README-de.md) · [Compatibility](docs/compatibility.md) · [Test evidence](docs/test-results.md).
+**Alpha 9.2 — community alpha candidate.** Independent extension; not an official product of LocalThings or Samsung. Use only the explicitly marked alpha release when available; the public HACS installation gate is tracked below. [Deutsch](docs/README-de.md) · [Compatibility](docs/compatibility.md) · [Test evidence](docs/test-results.md).
 
 ## How it works
 
@@ -46,7 +46,7 @@ The last valid preferred-power reading is also held as a **historical diagnostic
 
 ### HACS custom repository
 
-The private review repository is at `https://github.com/MrNoooooooob/localthings-energy`. It must be published before these steps work. It will not be in the default catalog initially.
+The repository is at `https://github.com/MrNoooooooob/localthings-energy`. These steps require a public release and remain subject to the HACS installation gate. It will not be in the default catalog initially.
 
 1. Open HACS → Custom repositories, add that URL with type **Integration**.
 2. Open LocalThings Energy and select the explicitly marked alpha pre-release (test releases may need to be enabled). Do not use it as a stable release.
@@ -67,10 +67,10 @@ See [English setup](docs/setup.md) or [Deutsche Anleitung](docs/setup-de.md). In
 
 The chart presents aggregated live-test counts, not a reconstruction of household energy use or a calibrated power measurement.
 
-- 94 isolated tests passed on the Alpha 9.1 release candidate. The diagrams and synthetic dashboard/GIF can be regenerated with `python3 tools/render_readme_graphics.py` and `python3 tools/render_demo.py`; the wordmarks and header can be regenerated with `python3 tools/render_brand.py` (Pillow and DejaVu Sans fonts required).
+- 95 isolated tests passed on the Alpha 9.2 candidate (94 historical 9.1 tests plus the real HA entry-state regression). The diagrams and synthetic dashboard/GIF can be regenerated with `python3 tools/render_readme_graphics.py` and `python3 tools/render_demo.py`; the wordmarks and header can be regenerated with `python3 tools/render_brand.py` (Pillow and DejaVu Sans fonts required).
 - Two TV models received 17 new reports in the initial post-restart live test (~2 h 9 min); no missed observed intervals, rejected or duplicates. A subsequent read-only snapshot showed 23 accepted reports since start, both push channels receiving and zero reported transport/ingestion errors. See the [anonymized test results](docs/test-results.md).
-- Brand/metadata and CI files are prepared. Real HACS validation and custom-repository installation have not yet been performed.
-- Full first-time setup on a fresh HA installation, genuine reconnect, additional models/firmware and independent physical accuracy are not yet proven.
+- Fresh installation and setup flows passed in actual Home Assistant Core 2026.12.4 using a synthetic LocalThings adapter; see [CI smoke result](https://github.com/MrNoooooooob/localthings-energy/actions/runs/53215502097).
+- Real TV pairing, genuine hardware reconnect, real HACS custom-repository installation, additional models/firmware and independent physical accuracy are not yet proven.
 - The prototype is not a calibrated meter. Do not feed provisional values into confirmed energy or billing totals. The confirmed-statistics gate is locked.
 - [Reference validation](docs/reference-validation.md) explains the optional independent measurement procedure, which tests possible timestamp-window orientations and can produce an inconclusive outcome.
 
@@ -87,4 +87,4 @@ python3 -B -m unittest discover -s tests -v
 python3 -B tools/check_release.py
 ```
 
-These tests are isolated; they do not prove full Home Assistant config-flow or transport compatibility. The initial GitHub Actions isolated test matrix passed on Python 3.12, 3.13 and 3.14. Official HACS validation is blocked by private visibility; see the release checklist for remaining gates. The project is prepared under the [MIT License](LICENSE), using the public GitHub handle in the copyright notice. Publication is a separate decision and is not authorized by the presence of a license. The final [release gates](docs/release-checklist.md) remain open. See the [maintainer runbook](docs/maintainer-release.md) for private review and public-alpha staging.
+The isolated tests do not prove transport compatibility. The separate real HA Core smoke test covers config flow and lifecycle with synthetic sources, not live appliances. The initial GitHub Actions isolated test matrix passed on Python 3.12, 3.13 and 3.14. Official HACS validation is blocked by private visibility; see the release checklist for remaining gates. The project is prepared under the [MIT License](LICENSE), using the public GitHub handle in the copyright notice. Publication is a separate decision and is not authorized by the presence of a license. The final [release gates](docs/release-checklist.md) remain open. See the [maintainer runbook](docs/maintainer-release.md) for private review and public-alpha staging.

@@ -10,7 +10,7 @@
 - License: MIT; use the existing root LICENSE file. Do not substitute upstream author notices if copied source requires attribution.
 - Default branch: main. Enable issues, private vulnerability reporting and normal pull-request checks. Create issue labels `bug` and `compatibility`.
 - Do not upload Home Assistant journals, configs, backups, logs, credentials or other local directories.
-- For release notes, use [the prepared draft](release-notes-alpha.9.1.md).
+- For release notes, use [the prepared draft](release-notes-alpha.9.2.md).
 
 ## 1. Local review only
 
@@ -31,7 +31,7 @@ Create a private repository and verify its visibility before uploading the inspe
 ## 3. Initial public alpha after explicit owner approval
 
 Only after all pre-publication gates are satisfied:
-- Prepare a draft prerelease with version **0.1.0-alpha.9.1** (or the matching updated manifest version if source fixes are necessary). Include the known limitations; keep it marked as a prerelease, not a stable version.
+- Prepare a draft prerelease with version **0.1.0-alpha.9.2** (or the matching updated manifest version if source fixes are necessary). Include the known limitations; keep it marked as a prerelease, not a stable version.
 - Switch visibility only with separate explicit owner approval. Publish the approved prerelease; run the official HACS action again where required and test the actual download, installation and setup with a separate Home Assistant instance.
 - Use the HACS custom-repository category Integration. HACS expects a public repository and GitHub releases for release-based versions; see [HACS publication requirements](https://www.hacs.xyz/docs/publish/start/) and [integration requirements](https://www.hacs.xyz/docs/publish/integration/).
 - Record the actual CI/HACS and fresh setup evidence. If installation fails, investigate before inviting users; never claim compatibility or broad availability while the failure remains unresolved.

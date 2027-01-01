@@ -2,7 +2,7 @@
 
 ## Scope and evidence
 
-- Before the fresh-HA smoke test, the 13 Python integration modules matched the preserved Alpha 9.1 release candidate byte for byte. The follow-up setup discovery patch deliberately accommodates Home Assistant's actual ConfigEntryState enum and is covered by a regression test. The release manifest only differs in repository metadata and required ordering.
+- Before the fresh-HA smoke test, the 13 Python integration modules matched the preserved Alpha 9.1 release candidate byte for byte. The follow-up setup discovery patch deliberately accommodates Home Assistant's actual ConfigEntryState enum and is covered by a regression test. The initial release manifest differed in repository metadata and required ordering; the corrected candidate increments the version to Alpha 9.2.
 - Reviewed the publicly available [LocalThings v0.45.0](https://github.com/mbillow/localthings/tree/v0.45.0) LICENSE and its manifest, initializer, config flow, sensor, button, transport, coordinator, constants, diagnostics, entity and observe modules. The upstream MIT license is credited and reproduced in THIRD_PARTY.md as a precaution.
 - Compared project Python modules with the upstream initializer, config flow, sensor, button, transport, coordinator, constants, diagnostics and entity source: normalized, non-blank, non-comment six-line windows did not match. This limited comparison is not a universal plagiarism or intellectual property guarantee.
 - Imports are Python standard library, Home Assistant, its voluptuous dependency and the companion's own sibling modules. No copied upstream package, firmware, app certificate or pairing data is distributed.

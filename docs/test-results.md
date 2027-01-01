@@ -39,3 +39,7 @@ See the [isolated run](https://github.com/MrNoooooooob/localthings-energy/action
 ## Corrected private CI run
 
 After the manifest ordering correction the [isolated tests and package checks](https://github.com/MrNoooooooob/localthings-energy/actions/runs/53212946901) again passed on all three Python versions. The [hassfest job](https://github.com/MrNoooooooob/localthings-energy/actions/runs/53212946829) passed. The HACS job still failed solely because the repository is private; the public acceptance test remains mandatory. This review does not install or change Home Assistant.
+
+## Alpha 9.2 candidate: actual clean HA Core smoke test
+
+The 95th isolated test reproduces the real HA ConfigEntryState enum. The discovery fix and tests passed in [GitHub CI](https://github.com/MrNoooooooob/localthings-energy/actions/runs/53215502097), using the actual HA Core 2026.12.4 container from the official image, a new temporary config and no network. LocalThings was represented by synthetic test entries; no physical television, credentials or production data were used. Both scenarios passed: missing dependency, single/multiple TV selection, cancellation, passive Bridge, explicit Push consent, actual HA energy/native W entity states, zero, isolation, duplicate prevention, synthetic reconnect, unload, reload, stable entity identity, journal persistence, unknown upstream version rejection. Real hardware connection/recovery, HACS install and physical accuracy remain unverified. Historical live results and figures above belong to Alpha 9.1.

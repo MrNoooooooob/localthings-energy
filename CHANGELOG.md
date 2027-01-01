@@ -1,3 +1,9 @@
+# Changes — 0.1.0-alpha.9.2 (Community alpha)
+
+- Fix device discovery on actual Home Assistant: ConfigEntryState.LOADED is an enum, not a string. Existing entries and journals are unchanged.
+- Add a regression test for the enum and an offline clean-setup test using official HA Core 2026.12.4 with a synthetic LocalThings adapter. This is not a hardware pairing or physical measurement validation.
+- Document reviewed upstream source and MIT notice. Isolated suite: 95 tests.
+
 # Changes — 0.1.0-alpha.9.1 (Community pre-release preparation)
 
 - Replace deprecated device registry mapping iteration with public entry-scoped lookup; preserve legacy multi-entry ambiguity checks.

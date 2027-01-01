@@ -1,4 +1,4 @@
-# Guided setup — Alpha 9.1
+# Guided setup — Alpha 9.2
 
 ## Prerequisites
 A television already configured and authorized in LocalThings, with Home Assistant's LocalThings entry loaded. This wizard does not register Samsung appliances or obtain keys. If LocalThings still needs an OwnerPSK, follow the upstream owner's documentation. Keep credentials and backup data private.

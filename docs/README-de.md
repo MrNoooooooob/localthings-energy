@@ -2,7 +2,7 @@
 
 ![LocalThings Energy – eigenes Logo](media/brand-header.png)
 
-**Alpha 9.1 (Community-Vorbereitung).** Eigenständige Erweiterung für bereits in LocalThings eingerichtete Samsung-Fernseher. Kein offizielles Samsung- oder LocalThings-Produkt. Noch nicht auf GitHub/HACS veröffentlicht.
+**Alpha 9.2 (Community-Alpha-Kandidat).** Eigenständige Erweiterung für bereits in LocalThings eingerichtete Samsung-Fernseher. Kein offizielles Samsung- oder LocalThings-Produkt. Nur die gekennzeichnete Vorabversion verwenden, sobald sie verfügbar ist; der HACS-Installationstest wird separat dokumentiert.
 
 ## So funktioniert die automatische Einrichtung
 
@@ -52,6 +52,6 @@ Nur der Programmquellcode, Dokumentation, die öffentlichen Modellbezeichnungen 
 
 Die Diagramme zeigen anonymisierte, tatsächlich beobachtete technische Kennzahlen, keine privaten Verbrauchsverläufe oder geeichten Wattmessungen.
 
-94 isolierte Tests und ein zweistündiger Live-Lauf nach Upgrade/Neustart bestanden. Eine spätere reine Statusabfrage bestätigte 23 gültige Meldungen seit dem Start, zwei empfangende Push-Kanäle und weiterhin null gemeldete Fehler. Eine frische Neuinstallation über den Assistenten, HACS-Download, echte Wiederverbindung nach Unterbrechung und unabhängige Messvalidierung sind weiterhin zu testen. Andere Modellfamilien und Softwareversionen sind nicht garantiert. Bitte später nur anonymisierte Fehlerberichte oder freiwillige Modell-Kompatibilitätsberichte verwenden.
+95 isolierte Tests bestanden (94 bisherige und ein neuer Regressionstest); der zweistündige Live-Lauf nach Upgrade/Neustart bezog sich auf Alpha 9.1. Eine spätere reine Statusabfrage bestätigte 23 gültige Meldungen seit dem Start, zwei empfangende Push-Kanäle und weiterhin null gemeldete Fehler. Eine Neuinstallation und der Assistent wurden im echten, separaten HA-Core mit simulierten LocalThings-Geräten erfolgreich geprüft. Erstkopplung eines echten TV, HACS-Download, echte Wiederverbindung nach Unterbrechung und unabhängige Messvalidierung bleiben offen. Andere Modellfamilien und Softwareversionen sind nicht garantiert. Bitte später nur anonymisierte Fehlerberichte oder freiwillige Modell-Kompatibilitätsberichte verwenden.
 
 [MIT-Lizenz](../LICENSE) · [Technische Einrichtung](setup-de.md) · [Kompatibilität](compatibility.md) · [Testergebnisse](test-results.md) · [Datenschutz](../SECURITY.md)

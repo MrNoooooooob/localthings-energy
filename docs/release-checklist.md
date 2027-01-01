@@ -1,8 +1,8 @@
-# Alpha 9.1 community pre-release gate — internal preparation
+# Alpha 9.2 community pre-release gate — internal preparation
 
-Target approved: `MrNoooooooob/localthings-energy`. Private review repository established; no public repository or release has been authorized.
+Target approved: `MrNoooooooob/localthings-energy`. Private review repository established; initial alpha authorized only after agreed gates, separate visibility confirmation pending.
 
-- [x] Exact Alpha 9.1 runtime code preserved (except manifest repository metadata; original icon files added).
+- [x] Alpha 9.1 source preserved as historical evidence; Alpha 9.2 adds the actual HA entry-state enum fix with regression test.
 - [x] HA 2026.12.4 / LocalThings 0.45.0 documented from the tested installation; conservative HACS minimum 2026.12.4, not a compatibility promise for later releases.
 - [x] Live upgrade/restart observation: approximately two hours; 17 new accepted energy reports, no gaps between the observed reports, no rejected/duplicates/dropped, no reconnects or failed subscriptions. No native W observed.
 - [x] German/English setup, privacy, compatibility and support docs; issue forms and independent branding.
@@ -16,10 +16,11 @@ Target approved: `MrNoooooooob/localthings-energy`. Private review repository es
 - [x] **PRIVATE_REVIEW:** Repository created privately; initial inspected 68-file tree uploaded and Git object identities verified.
 - [ ] **PUBLIC_APPROVAL:** Owner on 2027-01-02 authorized initial alpha only after the remaining provenance and fresh HA checks pass. No automatic publication; review results and confirm visibility change before release.
 - [x] Issues, description and six repository topics: home-assistant, hacs, samsung, energy, localthings, custom-component.
-- [ ] Verify private vulnerability reporting availability before announcement and create the compatibility issue label.
+- [x] Compatibility issue label created.
+- [ ] Verify private vulnerability reporting availability before announcement.
 - [x] **PRIVATE_CI:** Corrected source passed [isolated Python matrix](https://github.com/MrNoooooooob/localthings-energy/actions/runs/53212946901) on Python 3.12/3.13/3.14 and [hassfest](https://github.com/MrNoooooooob/localthings-energy/actions/runs/53212946829). HACS explicitly refused private visibility on both runs; public HACS is a separate open gate. Duplicate translation warning strings remain unchanged; no validation bypass.
 - [ ] **PUBLIC_HACS:** Immediately after the owner-approved public alpha becomes available, run the real HACS validation and install the actual prerelease in an isolated test system. Fix any failures before broader announcement or recommending installation.
-- [ ] **FRESH_SETUP:** Clean real HA Core CI test is prepared for the exact target version, with synthetic LocalThings source entries, real HA flows, sensors and journal lifecycle. Test one/multiple TVs, duplicates, consent, unknown version, simulated reconnect and unload. Physical reconnection/new-device pairing and live Bridge/Direct remain distinct evidence gates.
+- [x] **FRESH_SETUP:** Actual clean HA Core 2026.12.4 installation and setup with a synthetic LocalThings adapter passed [CI run](https://github.com/MrNoooooooob/localthings-energy/actions/runs/53215502097), including the entry-state fix, real config flow and sensors, consent, duplicate protection, simulated reconnect, unload/reload and journal persistence. 95 isolated tests. Real TV pairing/reconnect and live Bridge/Direct are separate open evidence gates.
 - [x] **PROVENANCE:** Scoped source provenance and upstream MIT notice reviewed; original integration module bytes compared with preserved candidate; see [review](provenance-review.md). Further cross-version live transport tests remain open. No legal assurance of universal originality.
 - [ ] Review live Bridge/Direct and upstream API/firmware matrix before claiming support.
 - [ ] Independent physical reference measurements, including standby; no promotion of provisional statistics or claims of native W.

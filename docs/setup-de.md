@@ -1,4 +1,4 @@
-# Automatischer Einrichtungsassistent – Alpha 9.1
+# Automatischer Einrichtungsassistent – Alpha 9.2
 
 Voraussetzung ist ein bereits in LocalThings eingebundener und autorisierter Samsung-Fernseher. LocalThings Energy fordert keine Zugangsdaten an.
 
