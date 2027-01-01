@@ -1,6 +1,7 @@
 """Pure device/transport eligibility tests: no Home Assistant or network."""
 import importlib
 import unittest
+from enum import Enum
 from types import SimpleNamespace as NS
 from test_release import pkg
 
@@ -89,6 +90,13 @@ class DiscoveryTests(unittest.TestCase):
     def test_unknown_version_never_inspects_coordinator(self):
         r=self.inspect(c=NS(has_href=forbidden),version="9.0.0")
         self.assertEqual((r.sources,r.status),((),"unsupported_version"))
+
+    def test_real_config_entry_state_enum(self):
+        class ConfigEntryState(Enum):
+            LOADED = "loaded"
+            SETUP_RETRY = "setup_retry"
+        self.assertEqual(self.inspect(upstream=[entry(state=ConfigEntryState.LOADED)]).recommended, "push")
+        self.assertEqual(self.inspect(upstream=[entry(state=ConfigEntryState.SETUP_RETRY)]).status, "waiting_localthings")
 
     def test_source_not_loaded(self):
         r=self.inspect(upstream=[entry(state="setup_retry")])

@@ -15,6 +15,7 @@ from pathlib import Path
 
 from homeassistant import bootstrap, loader
 from homeassistant.const import __version__
+from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 
@@ -180,7 +181,7 @@ async def setup_tests(hass):
     check(result.get("reason") == "localthings_required", "Missing LocalThings safely aborts")
 
     bridge = await start_entry(hass, "Fixture bridge", "bridge")
-    check(str(bridge.state) == "loaded", "Synthetic source entry loaded by real Home Assistant")
+    check(bridge.state is ConfigEntryState.LOADED, "Synthetic source entry loaded by real Home Assistant")
     result = await begin()
     check_type(result, "form", "source")
     flow.async_abort(result["flow_id"])
@@ -195,7 +196,7 @@ async def setup_tests(hass):
     check_type(result, "create_entry")
     await hass.async_block_till_done()
     entry = next(e for e in hass.config_entries.async_entries(DOMAIN) if e.data["device"] == device_id(hass, bridge))
-    check(str(entry.state) == "loaded", "Multi-TV selection creates and loads a real Energy entry")
+    check(entry.state is ConfigEntryState.LOADED, "Multi-TV selection creates and loads a real Energy entry")
     check(not entry.data.get("direct") and not entry.data.get("push"), "Passive Bridge does not enable active access")
     await pump(hass, entry)
     check(float(sensor_state(hass, entry, "preferred").state) == 42.0, "Real HA Bridge native W output")
@@ -216,7 +217,7 @@ async def setup_tests(hass):
     check_type(result, "create_entry")
     await hass.async_block_till_done()
     p = next(e for e in hass.config_entries.async_entries(DOMAIN) if e.data["device"] == device_id(hass, push))
-    check(str(p.state) == "loaded", "Real HA loads second independent Energy entry")
+    check(p.state is ConfigEntryState.LOADED, "Real HA loads second independent Energy entry")
     c = hass.data["localthings"][push.entry_id]
     check(c._session.subscribed == 1, "Synthetic Push attaches exactly once")
     c.send({PREFIX+"instantaneousPower":"0",PREFIX+"instantaneousPowerUnit":"W"})

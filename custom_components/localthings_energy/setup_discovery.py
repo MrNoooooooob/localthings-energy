@@ -78,7 +78,8 @@ def inspect_device(device, entries, upstream, coordinators, version, has_read_se
     def result(sources=(), status="unavailable"):
         return Candidate(device.id, name, owner.entry_id, tuple(sources), status)
 
-    if getattr(owner, "state", None) != "loaded":
+    state = getattr(owner, "state", None)
+    if getattr(state, "value", state) != "loaded":
         return result(status="waiting_localthings")
     # Bridge is passive and takes precedence even with a newer upstream.
     bridge = resolve(scoped, device.id)
