@@ -1,0 +1,170 @@
+{
+  "title": "LocalThings Energy",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Select a television",
+        "description": "Found {count} unconfigured televisions with a suitable source. Choose one television; you can add another afterwards.",
+        "data": {
+          "device": "Television"
+        }
+      },
+      "source": {
+        "title": "Set up energy monitoring",
+        "description": "A suitable source has been found for {device}. The recommended source is preselected. Bridge uses existing sensors; push and direct reads are experimental. Optionally calculate provisional average power. The measurement interval is learned from multiple reports.",
+        "data": {
+          "source": "Data source",
+          "experimental": "Calculate provisional average power"
+        }
+      },
+      "consent": {
+        "title": "Confirm experimental access",
+        "description": "{device}: push or direct reads reuse the existing LocalThings connection and may affect SmartThings Energy. No appliance control commands are sent. Power and energy may be provisional or unavailable. Enable this source?",
+        "data": {
+          "accept": "I agree to experimental read access"
+        }
+      }
+    },
+    "error": {
+      "device_changed": "The device is no longer available or is already configured.",
+      "source_changed": "This source is no longer available. Choose another.",
+      "consent_required": "Please confirm experimental access."
+    },
+    "abort": {
+      "already_configured": "This device is already configured.",
+      "all_configured": "All detected LocalThings televisions are already configured. Keep using their existing entries.",
+      "localthings_required": "Install LocalThings and add a television there first. LocalThings Energy requires no separate credentials.",
+      "no_compatible_tv": "No enabled LocalThings television with an unambiguous device entry was found.",
+      "no_ready_tv": "No additional television currently has a suitable source. Switch it on, check LocalThings and restart setup.",
+      "waiting_localthings": "LocalThings is not loaded yet. Check the existing integration.",
+      "waiting_session": "The television has no active LocalThings connection. Switch it on and wait for the connection.",
+      "unsupported_version": "This LocalThings version is not supported by the experimental adapter. Use available bridge sensors or wait for a compatible adapter.",
+      "unsupported_api": "The required LocalThings interface is not available.",
+      "bridge_sensors_missing": "LocalThings has its own TV energy handler. Enable the required energy, measurement-time and receipt-time sensors.",
+      "energy_resource_missing": "The television has not reported its local energy resource. Check LocalThings with the TV switched on.",
+      "device_changed": "The device or data source changed during setup. Start setup again."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "LocalThings Energy",
+        "description": "New prices apply going forward. Confirmed energy statistics remain disabled in this alpha. Direct reads and push may affect SmartThings Energy.",
+        "data": {
+          "experimental": "Calculate experimental power",
+          "cadence": "Measurement interval in seconds (0 learns automatically)",
+          "poll": "Direct polling seconds (60–900)",
+          "rate": "Price per kWh (−1 disables cost)",
+          "currency": "Currency",
+          "source": "Source (bridge, direct or experimental push)",
+          "import_legacy": "Optionally import legacy R5.37 history",
+          "transport_ack": "When switching source: confirm experimental access"
+        }
+      }
+    },
+    "error": {
+      "interval": "0 or 60–1800 seconds",
+      "invalid_rate": "−1 or a non-negative rate",
+      "invalid_sources": "Live energy, measurement time or receipt time missing or ambiguous.",
+      "invalid_tv": "Select a TV with a LocalThings media player.",
+      "source_changed": "This source is no longer available. Choose another.",
+      "consent_required": "Please confirm experimental access."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Diagnostics"
+      },
+      "energy": {
+        "name": "Reported energy"
+      },
+      "average": {
+        "name": "Experimental average"
+      },
+      "native": {
+        "name": "Native power"
+      },
+      "preferred": {
+        "name": "Preferred power"
+      },
+      "age": {
+        "name": "Receipt age"
+      },
+      "interval": {
+        "name": "Measurement interval"
+      },
+      "quality": {
+        "name": "Quality"
+      },
+      "confirmed_total": {
+        "name": "Confirmed interval energy total"
+      },
+      "kwh_today": {
+        "name": "Provisional energy today"
+      },
+      "cost_today": {
+        "name": "Estimated cost today"
+      },
+      "kwh_yesterday": {
+        "name": "Provisional energy yesterday"
+      },
+      "cost_yesterday": {
+        "name": "Estimated cost yesterday"
+      },
+      "kwh_week": {
+        "name": "Provisional energy this week"
+      },
+      "cost_week": {
+        "name": "Estimated cost this week"
+      },
+      "kwh_month": {
+        "name": "Provisional energy this month"
+      },
+      "cost_month": {
+        "name": "Estimated cost this month"
+      },
+      "kwh_year": {
+        "name": "Provisional energy this year"
+      },
+      "cost_year": {
+        "name": "Estimated cost this year"
+      },
+      "kwh_total": {
+        "name": "Provisional energy total"
+      },
+      "cost_total": {
+        "name": "Estimated cost total"
+      },
+      "kwh_active": {
+        "name": "Provisional energy active"
+      },
+      "cost_active": {
+        "name": "Estimated cost active"
+      },
+      "kwh_standby": {
+        "name": "Provisional energy standby"
+      },
+      "cost_standby": {
+        "name": "Estimated cost standby"
+      }
+    },
+    "button": {
+      "capture": {
+        "name": "Capture push (120 s)"
+      },
+      "export": {
+        "name": "Export local CSV"
+      }
+    }
+  },
+  "selector": {
+    "energy_source": {
+      "options": {
+        "bridge": "Bridge – existing sensors",
+        "push": "Push – experimental",
+        "direct": "Direct reads – experimental"
+      }
+    }
+  }
+}

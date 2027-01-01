@@ -1,0 +1,170 @@
+{
+  "title": "LocalThings Energy",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Fernseher auswählen",
+        "description": "{count} noch nicht eingerichtete Fernseher mit geeigneter Datenquelle gefunden. Wähle einen Fernseher aus. Weitere Geräte kannst du anschließend hinzufügen.",
+        "data": {
+          "device": "Fernseher"
+        }
+      },
+      "source": {
+        "title": "Energie-Erfassung einrichten",
+        "description": "Für {device} wurde eine geeignete Datenquelle gefunden. Die empfohlene Quelle ist vorausgewählt. Bridge übernimmt vorhandene Sensoren; Push und Direktabfrage sind experimentell. Optional berechnet LocalThings Energy einen vorläufigen Watt-Mittelwert. Das Messintervall wird aus mehreren Meldungen gelernt.",
+        "data": {
+          "source": "Datenquelle",
+          "experimental": "Vorläufigen Watt-Mittelwert berechnen"
+        }
+      },
+      "consent": {
+        "title": "Experimentellen Zugriff bestätigen",
+        "description": "{device}: Push oder Direktabfrage nutzt die vorhandene LocalThings-Verbindung und kann SmartThings Energy beeinflussen. Es werden keine Gerätebefehle gesendet. Leistung und Energie können vorläufig oder nicht verfügbar sein. Möchtest du dies aktivieren?",
+        "data": {
+          "accept": "Ich stimme dem experimentellen Lesezugriff zu"
+        }
+      }
+    },
+    "error": {
+      "device_changed": "Das Gerät ist nicht mehr verfügbar oder wurde bereits eingerichtet.",
+      "source_changed": "Diese Datenquelle ist nicht mehr verfügbar. Wähle eine andere.",
+      "consent_required": "Bitte bestätige den experimentellen Zugriff."
+    },
+    "abort": {
+      "already_configured": "Dieses Gerät ist bereits eingerichtet.",
+      "all_configured": "Alle erkannten LocalThings-Fernseher wurden bereits eingerichtet. Verwende die vorhandenen Einträge.",
+      "localthings_required": "Installiere zuerst LocalThings und füge dort einen Fernseher hinzu. LocalThings Energy benötigt keine eigenen Zugangsdaten.",
+      "no_compatible_tv": "Kein aktivierter LocalThings-Fernseher mit eindeutigem Geräte-Eintrag gefunden.",
+      "no_ready_tv": "Derzeit ist für keinen weiteren Fernseher eine geeignete Quelle verfügbar. Schalte ihn ein, prüfe LocalThings und starte die Einrichtung erneut.",
+      "waiting_localthings": "LocalThings ist noch nicht geladen. Prüfe die vorhandene Integration.",
+      "waiting_session": "Der Fernseher hat keine aktive LocalThings-Verbindung. Schalte ihn ein und warte auf die Verbindung.",
+      "unsupported_version": "Diese LocalThings-Version wird vom experimentellen Adapter nicht unterstützt. Nutze verfügbare Bridge-Sensoren oder warte auf einen kompatiblen Adapter.",
+      "unsupported_api": "Die benötigte LocalThings-Schnittstelle ist nicht verfügbar.",
+      "bridge_sensors_missing": "LocalThings hat eine eigene TV-Energie-Erfassung. Aktiviere die benötigten Energie-, Messzeit- und Empfangszeit-Sensoren.",
+      "energy_resource_missing": "Die lokale Energie-Ressource wird vom Fernseher noch nicht gemeldet. Prüfe LocalThings bei eingeschaltetem TV.",
+      "device_changed": "Das Gerät oder die Datenquelle hat sich während der Einrichtung geändert. Starte die Einrichtung erneut."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "LocalThings Energy",
+        "description": "Tarifänderungen gelten ab jetzt. Bestätigte Energiestatistik bleibt in dieser Alpha gesperrt. Direktabruf und Push können SmartThings Energy beeinflussen.",
+        "data": {
+          "experimental": "Experimentelle Leistungsberechnung",
+          "cadence": "Messintervall in Sekunden (0 für automatisch)",
+          "poll": "Direktabruf in Sekunden (60–900)",
+          "rate": "Preis pro kWh (−1 deaktiviert Kosten)",
+          "currency": "Währung",
+          "source": "Quelle (bridge, direct oder experimenteller Push)",
+          "import_legacy": "Alte R5.37-Messhistorie optional importieren",
+          "transport_ack": "Bei Quellenwechsel: experimentellen Zugriff bestätigen"
+        }
+      }
+    },
+    "error": {
+      "interval": "0 oder 60–1800 Sekunden",
+      "invalid_rate": "−1 oder positiver Tarif einschließlich 0",
+      "invalid_sources": "Live-Energie, Messzeit und Empfangszeit fehlen oder sind nicht eindeutig.",
+      "invalid_tv": "Bitte einen Fernseher mit LocalThings-Medienplayer auswählen.",
+      "source_changed": "Diese Datenquelle ist nicht mehr verfügbar. Wähle eine andere.",
+      "consent_required": "Bitte bestätige den experimentellen Zugriff."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Diagnose"
+      },
+      "energy": {
+        "name": "Gemeldete Energie"
+      },
+      "average": {
+        "name": "Experimenteller Mittelwert"
+      },
+      "native": {
+        "name": "Native Leistung"
+      },
+      "preferred": {
+        "name": "Leistung nach Priorität"
+      },
+      "age": {
+        "name": "Empfangsalter"
+      },
+      "interval": {
+        "name": "Messintervall"
+      },
+      "quality": {
+        "name": "Messqualität"
+      },
+      "confirmed_total": {
+        "name": "Bestätigte Intervallenergie gesamt"
+      },
+      "kwh_today": {
+        "name": "Vorläufige Energie heute"
+      },
+      "cost_today": {
+        "name": "Geschätzte Kosten heute"
+      },
+      "kwh_yesterday": {
+        "name": "Vorläufige Energie gestern"
+      },
+      "cost_yesterday": {
+        "name": "Geschätzte Kosten gestern"
+      },
+      "kwh_week": {
+        "name": "Vorläufige Energie diese Woche"
+      },
+      "cost_week": {
+        "name": "Geschätzte Kosten diese Woche"
+      },
+      "kwh_month": {
+        "name": "Vorläufige Energie diesen Monat"
+      },
+      "cost_month": {
+        "name": "Geschätzte Kosten diesen Monat"
+      },
+      "kwh_year": {
+        "name": "Vorläufige Energie dieses Jahr"
+      },
+      "cost_year": {
+        "name": "Geschätzte Kosten dieses Jahr"
+      },
+      "kwh_total": {
+        "name": "Vorläufige Energie gesamt"
+      },
+      "cost_total": {
+        "name": "Geschätzte Kosten gesamt"
+      },
+      "kwh_active": {
+        "name": "Vorläufige Energie im Betrieb"
+      },
+      "cost_active": {
+        "name": "Geschätzte Kosten im Betrieb"
+      },
+      "kwh_standby": {
+        "name": "Vorläufige Energie im Standby"
+      },
+      "cost_standby": {
+        "name": "Geschätzte Kosten im Standby"
+      }
+    },
+    "button": {
+      "capture": {
+        "name": "Push-Test (120 s)"
+      },
+      "export": {
+        "name": "Lokaler CSV-Export"
+      }
+    }
+  },
+  "selector": {
+    "energy_source": {
+      "options": {
+        "bridge": "Bridge – vorhandene Sensoren",
+        "push": "Push – experimentell",
+        "direct": "Direktabfrage – experimentell"
+      }
+    }
+  }
+}

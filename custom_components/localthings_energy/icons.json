@@ -1,0 +1,81 @@
+{
+  "entity": {
+    "sensor": {
+      "status": {
+        "default": "mdi:information-outline"
+      },
+      "energy": {
+        "default": "mdi:meter-electric"
+      },
+      "average": {
+        "default": "mdi:lightning-bolt"
+      },
+      "native": {
+        "default": "mdi:lightning-bolt"
+      },
+      "preferred": {
+        "default": "mdi:lightning-bolt"
+      },
+      "age": {
+        "default": "mdi:clock-outline"
+      },
+      "interval": {
+        "default": "mdi:clock-outline"
+      },
+      "quality": {
+        "default": "mdi:information-outline"
+      },
+      "confirmed_total": {
+        "default": "mdi:meter-electric"
+      },
+      "kwh_today": {
+        "default": "mdi:meter-electric"
+      },
+      "cost_today": {
+        "default": "mdi:cash"
+      },
+      "kwh_yesterday": {
+        "default": "mdi:meter-electric"
+      },
+      "cost_yesterday": {
+        "default": "mdi:cash"
+      },
+      "kwh_week": {
+        "default": "mdi:meter-electric"
+      },
+      "cost_week": {
+        "default": "mdi:cash"
+      },
+      "kwh_month": {
+        "default": "mdi:meter-electric"
+      },
+      "cost_month": {
+        "default": "mdi:cash"
+      },
+      "kwh_year": {
+        "default": "mdi:meter-electric"
+      },
+      "cost_year": {
+        "default": "mdi:cash"
+      },
+      "kwh_total": {
+        "default": "mdi:meter-electric"
+      },
+      "cost_total": {
+        "default": "mdi:cash"
+      },
+      "kwh_active": {
+        "default": "mdi:meter-electric"
+      },
+      "cost_active": {
+        "default": "mdi:cash"
+      },
+      "kwh_standby": {
+        "default": "mdi:meter-electric"
+      },
+      "cost_standby": {
+        "default": "mdi:cash"
+      }
+    }
+  }
+}

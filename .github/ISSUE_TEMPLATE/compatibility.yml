@@ -1,0 +1,51 @@
+name: Device compatibility / Gerätekompatibilität
+description: Voluntarily report energy support for a TV model.
+title: "[Compatibility]: "
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only share a public model identifier, firmware version, software versions and aggregate results. No credentials, device IDs, addresses, serial numbers, full HA diagnostics, private names, raw measurements or timestamps.
+  - type: input
+    id: model
+    attributes:
+      label: Public model number
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware version (if known)
+  - type: input
+    id: versions
+    attributes:
+      label: HA / LocalThings / LocalThings Energy versions
+    validations:
+      required: true
+  - type: dropdown
+    id: wizard
+    attributes:
+      label: Setup wizard behavior
+      options: ["New device setup successful", "Detected but setup failed", "Not detected", "Already configured", "Not tested"]
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Source
+      options: ["Bridge", "Push", "Direct", "None", "Unknown"]
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Aggregate results
+      description: Test duration, accepted counts, gaps, discarded/duplicate counts, reconnect status and native power availability. If an actual reference meter was used, describe anonymized aggregate differences; never claim calibration from visual plausibility.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Consent
+      options:
+        - label: I voluntarily share these non-identifying compatibility results.
+          required: true

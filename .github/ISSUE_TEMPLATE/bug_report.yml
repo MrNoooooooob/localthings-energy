@@ -1,0 +1,50 @@
+name: Bug report / Fehlerbericht
+description: Report a problem with LocalThings Energy, without private household data.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never post OwnerPSKs, certificates, tokens, backups, device IDs/UUIDs, IP/MAC addresses, entity IDs containing private names, screenshots of credentials, complete logs or raw household energy history.
+        LocalThings Energy is a separate community extension. Report pairing and authentication issues to upstream LocalThings; do not include credentials there either.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Home Assistant, LocalThings and LocalThings Energy versions only.
+      placeholder: HA 2026.12.4 / LocalThings 0.45.0 / Energy 0.1.0-alpha.9.1
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Public model number and firmware (optional)
+      description: No serial number, device identifier, network address or private device name.
+  - type: dropdown
+    id: source
+    attributes:
+      label: Source
+      options: ["Bridge", "Push", "Direct", "Not configured", "Unknown"]
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps, expected behavior, actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Sanitized diagnostics (optional)
+      description: Status names, counts, elapsed intervals and quality only. No raw timestamps or personal data.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy and experimental status
+      options:
+        - label: I removed credentials, identifiers, private names, network details and household history.
+          required: true
+        - label: I understand provisional power/energy is not certified consumption or billing data.
+          required: true
