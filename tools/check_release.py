@@ -41,6 +41,8 @@ for rel in ("README.md", "hacs.json", "SECURITY.md", "CONTRIBUTING.md",
     require((ROOT / rel).is_file(), f"Missing {rel}")
 manifest = json.loads((COMPONENT / "manifest.json").read_text())
 hacs = json.loads((ROOT / "hacs.json").read_text())
+require(list(manifest) == ["domain", "name"] + sorted(set(manifest) - {"domain", "name"}),
+        "Manifest keys must be domain, name, then alphabetical (hassfest)")
 require(manifest.get("domain") == DOMAIN and manifest.get("config_flow") is True, "Domain/config-flow mismatch")
 require(manifest.get("name") == hacs.get("name") == "LocalThings Energy", "Name mismatch")
 for key in ("documentation", "issue_tracker", "codeowners", "version"):

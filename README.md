@@ -46,7 +46,7 @@ The last valid preferred-power reading is also held as a **historical diagnostic
 
 ### HACS custom repository
 
-The repository is planned at `https://github.com/MrNoooooooob/localthings-energy`. It must be published before these steps work. It will not be in the default catalog initially.
+The private review repository is at `https://github.com/MrNoooooooob/localthings-energy`. It must be published before these steps work. It will not be in the default catalog initially.
 
 1. Open HACS → Custom repositories, add that URL with type **Integration**.
 2. Open LocalThings Energy and select the explicitly marked alpha pre-release (test releases may need to be enabled). Do not use it as a stable release.
@@ -87,4 +87,4 @@ python3 -B -m unittest discover -s tests -v
 python3 -B tools/check_release.py
 ```
 
-These tests are isolated; they do not prove full Home Assistant config-flow or transport compatibility. CI workflows will run when the repository is created. The project is prepared under the [MIT License](LICENSE), using the public GitHub handle in the copyright notice. Publication is a separate decision and is not authorized by the presence of a license. The final [release gates](docs/release-checklist.md) remain open. See the [maintainer runbook](docs/maintainer-release.md) for private review and public-alpha staging.
+These tests are isolated; they do not prove full Home Assistant config-flow or transport compatibility. The initial GitHub Actions isolated test matrix passed on Python 3.12, 3.13 and 3.14. Official HACS validation is blocked by private visibility; see the release checklist for remaining gates. The project is prepared under the [MIT License](LICENSE), using the public GitHub handle in the copyright notice. Publication is a separate decision and is not authorized by the presence of a license. The final [release gates](docs/release-checklist.md) remain open. See the [maintainer runbook](docs/maintainer-release.md) for private review and public-alpha staging.

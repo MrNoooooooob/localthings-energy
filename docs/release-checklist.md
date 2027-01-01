@@ -1,6 +1,6 @@
 # Alpha 9.1 community pre-release gate — internal preparation
 
-Target approved: `MrNoooooooob/localthings-energy`. This is a draft package, not a posted repository or release.
+Target approved: `MrNoooooooob/localthings-energy`. Private review repository established; no public repository or release has been authorized.
 
 - [x] Exact Alpha 9.1 runtime code preserved (except manifest repository metadata; original icon files added).
 - [x] HA 2026.12.4 / LocalThings 0.45.0 documented from the tested installation; conservative HACS minimum 2026.12.4, not a compatibility promise for later releases.
@@ -12,11 +12,11 @@ Target approved: `MrNoooooooob/localthings-energy`. This is a draft package, not
 - [x] Original LocalThings Energy wordmarks in light/dark and standard/high-resolution variants, README header; original TV/bolt icon retained.
 - [x] Bilingual demo dashboard and animated four-step setup illustration use synthetic data only.
 - [x] Follow-up read-only live check: 23 accepted reports, both active Push channels, no observed diagnostic errors.
-- [x] Isolated suite: 94/94 on Python 3.12 and 94/94 on Python 3.13. Python 3.14 and official CI still pending.
-- [ ] **PRIVATE_REVIEW:** Create or authorize upload to a private review repository; confirm repository scope and visibility before uploading.
+- [x] Isolated suite: 94/94 on Python 3.12 and 94/94 on Python 3.13. GitHub Actions also passed the isolated suite on Python 3.12, 3.13 and 3.14.
+- [x] **PRIVATE_REVIEW:** Repository created privately; initial inspected 68-file tree uploaded and Git object identities verified.
 - [ ] **PUBLIC_APPROVAL:** Owner explicitly authorizes switching to public and publishing the prerelease. No automatic publication.
 - [ ] Enable issues and private vulnerability reporting; add description and topics: home-assistant, hacs, samsung, energy, localthings, custom-component.
-- [ ] **PRIVATE_CI:** On the private review repository, run the isolated Python matrix and hassfest; review actual results and resolve failures. The HACS action should be evaluated as far as private visibility permits. Never bypass a check to claim validation.
+- [ ] **PRIVATE_CI:** On the private review repository, run the isolated Python matrix and hassfest; review actual results and resolve failures. The HACS action should be evaluated as far as private visibility permits. Never bypass a check to claim validation. Initial run: isolated tests passed on all three Python versions; HACS refused private visibility; hassfest reported manifest key order. Manifest key order corrected; recheck required.
 - [ ] **PUBLIC_HACS:** Immediately after the owner-approved public alpha becomes available, run the real HACS validation and install the actual prerelease in an isolated test system. Fix any failures before broader announcement or recommending installation.
 - [ ] **FRESH_SETUP:** Clean Home Assistant setup (one TV, multiple TV selection, duplicate prevention, consent, unknown version), genuine reconnect and unload. Limit public alpha scope to proven adapters; report live Bridge/Direct and wider firmware tests separately.
 - [ ] **PROVENANCE:** Review upstream interaction and source provenance; retain any required third-party notices and verify distribution rights.
