@@ -1,0 +1,26 @@
+name: Fresh Home Assistant Core smoke test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fresh-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch official Home Assistant Core image
+        run: docker pull ghcr.io/home-assistant/home-assistant:2026.12.4
+      - name: Actual HA Core, disposable synthetic fixture, no network
+        run: |
+          for scenario in standard unknown; do
+            docker run --rm --network none \
+              --entrypoint python3 \
+              -v "${GITHUB_WORKSPACE}:/source:ro" \
+              ghcr.io/home-assistant/home-assistant:2026.12.4 \
+              -B /source/tools/ha_clean_setup.py "$scenario"
+          done
