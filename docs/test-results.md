@@ -35,3 +35,7 @@ Only aggregate technical outcomes are included, not household values, exact time
 The isolated test suite and package check passed on Python 3.12, 3.13 and 3.14. The official HACS action returned an explicit private-repository error; this is not a successful HACS validation. Hassfest reported the manifest key ordering error and two duplicate translation-string warnings. The manifest order has been corrected and added as a recurring local package check. The translation strings were left unchanged to preserve their already-tested runtime behavior; the new CI results must be reviewed before closing the private gate.
 
 See the [isolated run](https://github.com/MrNoooooooob/localthings-energy/actions/runs/53212595302) and [validation run](https://github.com/MrNoooooooob/localthings-energy/actions/runs/53212595337).
+
+## Corrected private CI run
+
+After the manifest ordering correction the [isolated tests and package checks](https://github.com/MrNoooooooob/localthings-energy/actions/runs/53212946901) again passed on all three Python versions. The [hassfest job](https://github.com/MrNoooooooob/localthings-energy/actions/runs/53212946829) passed. The HACS job still failed solely because the repository is private; the public acceptance test remains mandatory. This review does not install or change Home Assistant.
