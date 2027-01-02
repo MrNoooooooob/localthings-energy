@@ -9,12 +9,23 @@
 
 These entries are model-level testing observations, not a guarantee of other devices, variants, firmware or installations. No device serial, UUID, network address, location, user name, timestamp trace or household energy totals are included. Firmware coverage is not yet established. Neither device was newly configured through the Alpha 9.1 wizard.
 
+## Current calendar-version compatibility
+
+LocalThings now uses [calendar versioning](https://github.com/mbillow/localthings/releases/tag/2027.1.0) (`YYYY.M.RELEASE`). The newer Energy development series follows it.
+
+| Energy version | Upstream LocalThings | Status |
+|---|---|---|
+| 2027.1.0-alpha.1 | 2027.1.0 | Development candidate: source reviewed; 101 isolated tests, fresh HA Core with synthetic adapters, HACS and hassfest passed. Two existing live Push entries attached successfully and retained their journals. New energy reports and extended stability pending. |
+| 0.1.0-alpha.9.2 | 0.44.0 / 0.45.0 | Published experimental legacy profiles. Not compatible with LocalThings 2027.1.0 for Push/Direct. |
+
+The model table above is historical live evidence from the older LocalThings release. It does not imply validated energy accuracy under a later release.
+
 ## Adapter support
 
 - Bridge uses existing, enabled upstream TV energy and timestamp sensors; it takes precedence when present. New versions still need actual validation.
-- Experimental Push and Direct in the published Alpha 9.2 are limited to profiles for LocalThings 0.44.0 and 0.45.0. The 2027.1.0-alpha.1 candidate adds the exact source-reviewed 2027.1.0 profile; physical live verification is pending. Only Push on 0.45.0 has current two-model live evidence here. 0.44.0 and Direct remain unverified in a live community installation.
+- Experimental Push and Direct have exact version profiles. The unreleased calendar-version Energy candidate adds 2027.1.0, while retaining the legacy profiles. Direct and the legacy 0.44.0 profile remain unverified on real TVs.
 - Other adapter versions or missing/ambiguous sources stop safely rather than guessing.
-- **LocalThings 2027.1.0 (new calendar versioning) is not in the Alpha 9.2 allowlist.** Initial source review confirms the named tap and retirement methods still exist, but coordinator/observe/transport changed and behavior must be validated before enabling the adapter. Do not assume compatibility or upgrade a working experimental Push installation solely on that basis.
+- Future calendar releases are not automatically supported. Wait for a compatible, published Energy version before upgrading an experimental Push/Direct installation.
 
 ## Help extend the matrix
 
