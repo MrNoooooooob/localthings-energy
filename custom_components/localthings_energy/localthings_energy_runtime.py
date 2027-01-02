@@ -9,7 +9,7 @@ from decimal import Decimal
 
 from .localthings_energy_journal import Journal
 from .localthings_energy_power import display_power, evaluate_power, preferred_power
-from .localthings_energy_push import Push
+from .localthings_energy_push import PROFILES, Push
 from .localthings_energy_reader import Reader
 from .localthings_energy_stream import scaled
 
@@ -221,7 +221,7 @@ class Runtime:
             r = self.reader
             if self.storage_failed:
                 await self.flush()
-            if self.cfg.get("direct"):
+            if self.cfg.get("direct") and self.version in PROFILES:
                 self.direct_mode(now)
             if self.push:
                 was_bound = self.push.bound
@@ -254,7 +254,10 @@ class Runtime:
                 if now - self.now > 1200:
                     r.native = None
             elif self.cfg.get("direct"):
-                if not manual:
+                if self.version not in PROFILES:
+                    r.invalidate()
+                    r.status = "unsupported_version"
+                elif not manual:
                     await r.refresh()
             else:
                 self.bridge(now)

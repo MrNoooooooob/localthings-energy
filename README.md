@@ -12,8 +12,8 @@ LocalThings Energy is an independent, experimental Home Assistant extension, not
 
 | LocalThings Energy | Status | LocalThings compatibility |
 |---|---|---|
-| [2027.1.0-alpha.1](https://github.com/MrNoooooooob/localthings-energy/pull/1) | Development candidate – not yet released | 2027.1.0: CI passed; initial live Push attachment and journal continuity verified. Fresh energy reports and extended stability validation pending. |
-| [0.1.0-alpha.9.2](https://github.com/MrNoooooooob/localthings-energy/releases/tag/0.1.0-alpha.9.2) | Latest published experimental prerelease | Legacy 0.44.0 / 0.45.0 adapter profiles; **not compatible with 2027.1.0 for Push/Direct**. |
+| [2027.1.0-alpha.1](https://github.com/MrNoooooooob/localthings-energy/releases/tag/2027.1.0-alpha.1) | Experimental prerelease | 2027.1.0: CI passed; both existing live TV entries received new energy reports and preserved their journals. Extended stability validation pending. |
+| [0.1.0-alpha.9.2](https://github.com/MrNoooooooob/localthings-energy/releases/tag/0.1.0-alpha.9.2) | Previous experimental prerelease | Legacy 0.44.0 / 0.45.0 adapter profiles; **not compatible with 2027.1.0 for Push/Direct**. |
 
 Compatibility is reviewed for specific upstream versions, not automatically for every future calendar release. End-to-end HACS installation and physical reference validation remain pending.
 
@@ -55,7 +55,7 @@ The last valid preferred-power reading is also held as a **historical diagnostic
 
 ## Installation
 
-**Prerequisites:** Home Assistant 2026.12.4 or newer (our conservative distribution floor; 2026.12.4 tested), an authorized LocalThings installation, and a TV in its device registry. Select an Energy release compatible with your exact LocalThings version using the table above and the [compatibility matrix](docs/compatibility.md). If you are using LocalThings 2027.1.0, wait for the compatible Energy prerelease to be published before installing or upgrading via HACS. Bridge requires matching enabled upstream sensors; availability is not guaranteed.
+**Prerequisites:** Home Assistant 2026.12.4 or newer (our conservative distribution floor; 2026.12.4 tested), an authorized LocalThings installation, and a TV in its device registry. Select an Energy release compatible with your exact LocalThings version using the table above and the [compatibility matrix](docs/compatibility.md). If you are using LocalThings 2027.1.0, select `2027.1.0-alpha.1` (experimental prerelease). Bridge requires matching enabled upstream sensors; availability is not guaranteed.
 
 ### HACS custom repository
 
@@ -80,7 +80,7 @@ See [English setup](docs/setup.md) or [Deutsche Anleitung](docs/setup-de.md). In
 
 The chart records historical Alpha 9.1 testing with LocalThings 0.45.0. It presents aggregated test counts, not household energy use or calibrated power.
 
-- **2027.1.0-alpha.1:** 101 isolated tests passed on Python 3.12–3.14; the [fresh HA Core smoke test](https://github.com/MrNoooooooob/localthings-energy/actions/runs/53259060301) passed with synthetic adapters for the legacy and calendar versions and correctly rejected an unsupported future version. [HACS and hassfest](https://github.com/MrNoooooooob/localthings-energy/actions/runs/53259060270) passed. Two existing live TV entries attached to Push after the upgrade, with journal continuity. New energy reports and extended real-device stability are still being verified.
+- **2027.1.0-alpha.1:** 101 isolated tests passed on Python 3.12–3.14; the [fresh HA Core smoke test](https://github.com/MrNoooooooob/localthings-energy/actions/runs/53259060301) passed with synthetic adapters for the legacy and calendar versions and correctly rejected an unsupported future version. [HACS and hassfest](https://github.com/MrNoooooooob/localthings-energy/actions/runs/53259060270) passed. Two existing live TV entries attached to Push after the upgrade, each accepted a fresh energy report and retained its journal. The gap across the upgrade correctly withheld an unreliable calculated power reading. Extended real-device stability, genuine reconnect and independent physical accuracy remain unverified.
 - 95 isolated tests passed on the Alpha 9.2 candidate (94 historical 9.1 tests plus the real HA entry-state regression). The diagrams and synthetic dashboard/GIF can be regenerated with `python3 tools/render_readme_graphics.py` and `python3 tools/render_demo.py`; the wordmarks and header can be regenerated with `python3 tools/render_brand.py` (Pillow and DejaVu Sans fonts required).
 - Two TV models received 17 new reports in the initial post-restart live test (~2 h 9 min); no missed observed intervals, rejected or duplicates. A subsequent read-only snapshot showed 23 accepted reports since start, both push channels receiving and zero reported transport/ingestion errors. See the [anonymized test results](docs/test-results.md).
 - Fresh installation and setup flows passed in actual Home Assistant Core 2026.12.4 using a synthetic LocalThings adapter; see [CI smoke result](https://github.com/MrNoooooooob/localthings-energy/actions/runs/53215502097).

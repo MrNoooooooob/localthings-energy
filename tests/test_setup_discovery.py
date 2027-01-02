@@ -52,6 +52,13 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(r.sources,("push","direct"))
         self.assertEqual(r.recommended,"push")
 
+    def test_calendar_version_exact_support(self):
+        for version in ("0.44.0", "0.45.0", "2027.1.0"):
+            self.assertEqual(self.inspect(version=version).sources, ("push", "direct"))
+        for version in ("2027.1.1", "2027.2.0", "2027.1.0-alpha.1"):
+            self.assertEqual(self.inspect(version=version, c=NS(has_href=forbidden)).status,
+                             "unsupported_version")
+
     def test_passive_bridge_takes_precedence_even_unknown_version(self):
         self.assertEqual(self.inspect(es=[entity()]+bridge(),version="9.0.0").sources,("bridge",))
 

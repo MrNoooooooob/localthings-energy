@@ -35,7 +35,7 @@ def require(condition, label):
 require([x.name for x in (ROOT / "custom_components").iterdir() if x.is_dir()] == [DOMAIN],
         "Expected exactly one integration directory")
 for rel in ("README.md", "hacs.json", "SECURITY.md", "CONTRIBUTING.md",
-            "LICENSE", "docs/release-notes-alpha.9.2.md",
+            "LICENSE", "docs/release-notes-2027.1.0-alpha.1.md",
             ".github/workflows/tests.yml", ".github/workflows/validate.yml",
             ".github/ISSUE_TEMPLATE/bug_report.yml", ".github/ISSUE_TEMPLATE/compatibility.yml"):
     require((ROOT / rel).is_file(), f"Missing {rel}")
@@ -48,7 +48,7 @@ require(manifest.get("name") == hacs.get("name") == "LocalThings Energy", "Name 
 for key in ("documentation", "issue_tracker", "codeowners", "version"):
     require(bool(manifest.get(key)), f"Manifest missing {key}")
 require(manifest.get("issue_tracker") == manifest.get("documentation", "") + "/issues", "Issue URL mismatch")
-require(bool(re.fullmatch(r"\d+\.\d+\.\d+-alpha\.\d+\.\d+", manifest.get("version", ""))), "Expected alpha version")
+require(bool(re.fullmatch(r"\d{4}\.(?:[1-9]|1[0-2])\.\d+-alpha\.[1-9]\d*", manifest.get("version", ""))), "Expected alpha version")
 require(hacs.get("homeassistant") == "2026.12.4", "Distribution floor changed; verify evidence first")
 
 def leaf_keys(v, root=""):
@@ -206,6 +206,7 @@ for p in ROOT.rglob("*"):
 if args.publication or args.announcement:
     checklist = (ROOT / "docs" / "release-checklist.md").read_text()
     gates = ("PRIVATE_REVIEW", "PUBLIC_APPROVAL", "PRIVATE_CI", "FRESH_SETUP", "PROVENANCE")
+    require("- [x] Explicit owner approval of this candidate for experimental publication" in checklist, "New candidate release approval remains open")
     if args.announcement:
         gates += ("PUBLIC_HACS",)
     for gate in gates:

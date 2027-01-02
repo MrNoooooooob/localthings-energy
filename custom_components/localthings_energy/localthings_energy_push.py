@@ -5,7 +5,8 @@ import time
 
 from .localthings_energy_stream import HREF
 
-PROFILES = {"0.44.0": "tap-v1", "0.45.0": "tap-v1"}
+# Exact, source-reviewed upstream versions only; do not wildcard Calendar Versioning.
+PROFILES = {"0.44.0": "tap-v1", "0.45.0": "tap-v1", "2027.1.0": "tap-v1"}
 PATH = HREF.strip("/").split("/")
 
 

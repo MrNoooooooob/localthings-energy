@@ -17,7 +17,7 @@ jobs:
         run: docker pull ghcr.io/home-assistant/home-assistant:2026.12.4
       - name: Actual HA Core, disposable synthetic fixture, no network
         run: |
-          for scenario in standard unknown; do
+          for scenario in standard calver unknown; do
             docker run --rm --network none \
               --entrypoint python3 \
               -v "${GITHUB_WORKSPACE}:/source:ro" \
