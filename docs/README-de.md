@@ -2,7 +2,7 @@
 
 ![LocalThings Energy – eigenes Logo](media/brand-header.png)
 
-**Alpha 9.2 (Community-Alpha-Kandidat).** Eigenständige Erweiterung für bereits in LocalThings eingerichtete Samsung-Fernseher. Kein offizielles Samsung- oder LocalThings-Produkt. Nur die gekennzeichnete Vorabversion verwenden, sobald sie verfügbar ist; der HACS-Installationstest wird separat dokumentiert.
+**[Alpha 9.2 (öffentliche experimentelle Vorabversion)](https://github.com/MrNoooooooob/localthings-energy/releases/tag/0.1.0-alpha.9.2).** Eigenständige Erweiterung für bereits in LocalThings eingerichtete Samsung-Fernseher. Kein offizielles Samsung- oder LocalThings-Produkt. Die offizielle HACS-Repository-Prüfung bestand alle 10 Checks. Eine tatsächliche Neuinstallation über HACS bleibt separat zu testen. **LocalThings 2027.1.0 ist noch nicht für die experimentellen Push-/Direct-Adapter freigegeben.** Wer diese nutzt, sollte mit dem LocalThings-Update bis zur geprüften Kompatibilitätsversion warten.
 
 ## So funktioniert die automatische Einrichtung
 

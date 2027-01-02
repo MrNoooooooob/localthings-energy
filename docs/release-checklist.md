@@ -19,12 +19,15 @@ Target approved: `MrNoooooooob/localthings-energy`. Private review repository es
 - [x] Compatibility issue label created.
 - [ ] Verify private vulnerability reporting availability before announcement.
 - [x] **PRIVATE_CI:** Alpha 9.2 passed [95 isolated tests on Python 3.12/3.13/3.14](https://github.com/MrNoooooooob/localthings-energy/actions/runs/53215786401) and [hassfest](https://github.com/MrNoooooooob/localthings-energy/actions/runs/53215786198). HACS explicitly refused private visibility; public HACS is a separate open gate. Duplicate translation warning strings remain unchanged; no validation bypass.
-- [ ] **PUBLIC_HACS:** Immediately after the owner-approved public alpha becomes available, run the real HACS validation and install the actual prerelease in an isolated test system. Fix any failures before broader announcement or recommending installation.
+- [x] Official [public HACS validation and hassfest](https://github.com/MrNoooooooob/localthings-energy/actions/runs/53218315758) passed for the exact published tag; HACS reports all 10 checks passed with a non-blocking missing-categories warning.
+- [ ] **PUBLIC_HACS:** End-to-end actual HACS custom-repository download, installation and setup in a separate test system remain pending. Do not announce broad validated availability yet.
 - [x] **FRESH_SETUP:** Actual clean HA Core 2026.12.4 installation and setup with a synthetic LocalThings adapter passed [CI run](https://github.com/MrNoooooooob/localthings-energy/actions/runs/53215786180), including the entry-state fix, real config flow and sensors, consent, duplicate protection, simulated reconnect, unload/reload and journal persistence. 95 isolated tests. Real TV pairing/reconnect and live Bridge/Direct are separate open evidence gates.
 - [x] **PROVENANCE:** Scoped source provenance and upstream MIT notice reviewed; original integration module bytes compared with preserved candidate; see [review](provenance-review.md). Further cross-version live transport tests remain open. No legal assurance of universal originality.
 - [ ] Review live Bridge/Direct and upstream API/firmware matrix before claiming support.
 - [ ] Independent physical reference measurements, including standby; no promotion of provisional statistics or claims of native W.
-- [ ] If an explicitly authorized public alpha is approved, tag matching the manifest, create a GitHub **pre-release**, describe limitations, and enable user-selected test releases. Don't advertise a stable version. Add to HACS default catalog only after compatibility, support and validation criteria are met.
+- [x] Repository switched to public and [Alpha 9.2 prerelease](https://github.com/MrNoooooooob/localthings-energy/releases/tag/0.1.0-alpha.9.2) published with matching manifest tag, clearly labeled experimental. No stable release or default-catalog listing.
+- [ ] Test new upstream LocalThings 2027.1.0 compatibility before extending the experimental adapter allowlist.
+- [ ] Add to HACS default catalog only after compatibility, support and validated installation criteria are met.
 
 The public HACS step cannot be performed on the private repository (see the HACS general requirements below). The pre-publication gate therefore requires private CI, a clean manual installation of the exact source, scope/provenance review and explicit owner approval; the public HACS gate must pass before wider promotion.
 

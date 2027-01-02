@@ -4,7 +4,7 @@
 
 Local energy observations for Samsung TVs that are already configured in [LocalThings](https://github.com/mbillow/localthings) in Home Assistant.
 
-**Alpha 9.2 — community alpha candidate.** Independent extension; not an official product of LocalThings or Samsung. Use only the explicitly marked alpha release when available; the public HACS installation gate is tracked below. [Deutsch](docs/README-de.md) · [Compatibility](docs/compatibility.md) · [Test evidence](docs/test-results.md).
+**[Alpha 9.2 — public experimental pre-release](https://github.com/MrNoooooooob/localthings-energy/releases/tag/0.1.0-alpha.9.2).** Independent extension; not an official product of LocalThings or Samsung. The official HACS repository validator passed all 10 checks. End-to-end HACS installation and physical reference validation remain pending. [Deutsch](docs/README-de.md) · [Compatibility](docs/compatibility.md) · [Test evidence](docs/test-results.md).
 
 ## How it works
 
@@ -42,7 +42,7 @@ The last valid preferred-power reading is also held as a **historical diagnostic
 
 ## Installation after the public alpha is available
 
-**Prerequisites:** Home Assistant 2026.12.4 or newer (conservative distribution floor, only 2026.12.4 tested), compatible LocalThings installed and authorized, and a TV in the existing LocalThings device registry. Review the [compatibility matrix](docs/compatibility.md). Experimental transport profiles are limited to LocalThings 0.44.0 and 0.45.0; only 0.45.0 Push has current live evidence.
+**Prerequisites:** Home Assistant 2026.12.4 or newer (conservative distribution floor, only 2026.12.4 tested), compatible LocalThings installed and authorized, and a TV in the existing LocalThings device registry. Review the [compatibility matrix](docs/compatibility.md). Experimental transport profiles are limited to LocalThings 0.44.0 and 0.45.0; only 0.45.0 Push has current live evidence. **LocalThings 2027.1.0 is not yet a supported experimental adapter version.** If you rely on Energy Push/Direct, wait for the compatibility-tested follow-up before updating LocalThings. Bridge requires matching enabled upstream sensors; availability is not guaranteed.
 
 ### HACS custom repository
 
@@ -77,7 +77,7 @@ The chart presents aggregated live-test counts, not a reconstruction of househol
 ## Contributing and support
 
 See [Contributing](CONTRIBUTING.md), [Security and privacy](SECURITY.md), [upstream attribution](THIRD_PARTY.md) and [release checklist](docs/release-checklist.md).
-Once published, use the repository's bug or compatibility forms. Do not include OwnerPSKs, certificates, account details, IP/MAC addresses, serials, UUIDs, home configuration, tokens, full logs, backups or raw consumption data. Credentials and journals stay in your household. The optional local CSV export and reference capture may contain private household time-series; keep them private.
+Use the repository's bug or compatibility forms. Do not include OwnerPSKs, certificates, account details, IP/MAC addresses, serials, UUIDs, home configuration, tokens, full logs, backups or raw consumption data. Credentials and journals stay in your household. The optional local CSV export and reference capture may contain private household time-series; keep them private.
 
 ## Development
 
@@ -87,4 +87,4 @@ python3 -B -m unittest discover -s tests -v
 python3 -B tools/check_release.py
 ```
 
-The isolated tests do not prove transport compatibility. The separate real HA Core smoke test covers config flow and lifecycle with synthetic sources, not live appliances. The initial GitHub Actions isolated test matrix passed on Python 3.12, 3.13 and 3.14. Official HACS validation is blocked by private visibility; see the release checklist for remaining gates. The project is prepared under the [MIT License](LICENSE), using the public GitHub handle in the copyright notice. Publication is a separate decision and is not authorized by the presence of a license. The final [release gates](docs/release-checklist.md) remain open. See the [maintainer runbook](docs/maintainer-release.md) for private review and public-alpha staging.
+The isolated tests do not prove transport compatibility. The separate real HA Core smoke test covers config flow and lifecycle with synthetic sources, not live appliances. The initial GitHub Actions isolated test matrix passed on Python 3.12, 3.13 and 3.14. [Official public HACS validation](https://github.com/MrNoooooooob/localthings-energy/actions/runs/53218315758) passed all 10 checks, as did hassfest. A non-blocking missing-categories warning remains. Actual HACS custom-repository installation is still a separate gate. The project is prepared under the [MIT License](LICENSE), using the public GitHub handle in the copyright notice. Publication is a separate decision and is not authorized by the presence of a license. The final [release gates](docs/release-checklist.md) remain open. See the [maintainer runbook](docs/maintainer-release.md) for private review and public-alpha staging.
