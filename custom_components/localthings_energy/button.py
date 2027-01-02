@@ -4,6 +4,8 @@ from homeassistant.components.button import ButtonEntity
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity import EntityCategory
 
+from .localthings_energy_push import PROFILES
+
 
 async def async_setup_entry(hass, entry, async_add_entities):
     rt = entry.runtime_data
@@ -41,6 +43,8 @@ class Action(ButtonEntity):
                 await self.hass.async_add_executor_job(rt.journal.export)
                 rt.exported = True
             else:
+                if rt.version not in PROFILES:
+                    raise HomeAssistantError("LocalThings Energy: unsupported_version")
                 outcome = await rt.reader.observe_once(self._context)
                 await rt.flush()
                 if outcome in (

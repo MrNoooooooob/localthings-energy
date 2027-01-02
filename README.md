@@ -4,6 +4,8 @@
 
 Local energy observations for Samsung TVs that are already configured in [LocalThings](https://github.com/mbillow/localthings) in Home Assistant.
 
+**Development branch: 2027.1.0-alpha.1 (not released).**
+
 **[Alpha 9.2 — public experimental pre-release](https://github.com/MrNoooooooob/localthings-energy/releases/tag/0.1.0-alpha.9.2).** Independent extension; not an official product of LocalThings or Samsung. The official HACS repository validator passed all 10 checks. End-to-end HACS installation and physical reference validation remain pending. [Deutsch](docs/README-de.md) · [Compatibility](docs/compatibility.md) · [Test evidence](docs/test-results.md).
 
 ## How it works
@@ -42,7 +44,7 @@ The last valid preferred-power reading is also held as a **historical diagnostic
 
 ## Installation after the public alpha is available
 
-**Prerequisites:** Home Assistant 2026.12.4 or newer (conservative distribution floor, only 2026.12.4 tested), compatible LocalThings installed and authorized, and a TV in the existing LocalThings device registry. Review the [compatibility matrix](docs/compatibility.md). Experimental transport profiles are limited to LocalThings 0.44.0 and 0.45.0; only 0.45.0 Push has current live evidence. **LocalThings 2027.1.0 is not yet a supported experimental adapter version.** If you rely on Energy Push/Direct, wait for the compatibility-tested follow-up before updating LocalThings. Bridge requires matching enabled upstream sensors; availability is not guaranteed.
+**Prerequisites:** Home Assistant 2026.12.4 or newer (conservative distribution floor, only 2026.12.4 tested), compatible LocalThings installed and authorized, and a TV in the existing LocalThings device registry. Review the [compatibility matrix](docs/compatibility.md). The published Alpha 9.2 is limited to LocalThings 0.44.0 and 0.45.0. This development candidate adds an exact, source-reviewed profile for LocalThings 2027.1.0; live verification and new CI are pending. Only 0.45.0 Push has prior live evidence. Unknown versions remain blocked. Bridge requires matching enabled upstream sensors; availability is not guaranteed.
 
 ### HACS custom repository
 

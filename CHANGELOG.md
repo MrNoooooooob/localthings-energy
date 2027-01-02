@@ -1,3 +1,14 @@
+# LocalThings Energy 2027.1.0-alpha.1 — compatibility candidate
+
+Calendar versioning aligns the release series with LocalThings 2027.1.0. The independent companion remains experimental.
+
+- Exact compatibility profile for LocalThings 2027.1.0 following review of the upstream coordinator, ObserveManager and transport API. Existing 0.44.0/0.45.0 profiles remain; unknown releases still fail closed.
+- The previous automatic setup enum fix is included. Existing config entries and journal layout are unchanged.
+- Existing Direct-mode entries and manual observation also refuse unreviewed adapter versions.
+- 101 isolated tests pass locally, including exact-version gating, reuse of upstream-owned relations, synthetic reconnect and existing Direct-entry safety.
+- New real-Core synthetic-fixture CI, physical TV observation and end-to-end HACS installation remain release gates. No native watts or validated billing totals are claimed. No user data is included.
+
+
 # Changes — 0.1.0-alpha.9.2 (Community alpha)
 
 - Fix device discovery on actual Home Assistant: ConfigEntryState.LOADED is an enum, not a string. Existing entries and journals are unchanged.

@@ -269,7 +269,7 @@ async def main(case):
             "domain":"localthings", "name":"Synthetic LocalThings CI fixture",
             "codeowners":[], "config_flow":True,
             "documentation":"https://github.com/mbillow/localthings",
-            "iot_class":"local_push", "version":"99.0.0" if case == "unknown" else "0.45.0",
+            "iot_class":"local_push", "version":{"unknown": "2027.1.1", "calver": "2027.1.0", "standard": "0.45.0"}[case],
         }))
         hass = HomeAssistant(str(root))
         loader.async_setup(hass)

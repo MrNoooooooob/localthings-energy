@@ -263,3 +263,67 @@ class PushCounters(unittest.IsolatedAsyncioTestCase):
         await self.push.attach(self.coordinator)
         self.assertEqual(self.push.status,"waiting_session")
         self.assertEqual(self.push.subscribe_failures,0)
+
+    async def test_calver_owned_subscription_and_cleanup(self):
+        self.push.version = "2027.1.0"
+        await self.push.attach(self.coordinator)
+        self.assertEqual(self.push.status, "subscribed")
+        self.session.subscribe.assert_called_once()
+        await self.push.close()
+        self.coordinator._retire_debug_relation.assert_awaited_once()
+        self.obs.release_tap.assert_called_once()
+
+    async def test_calver_existing_upstream_relation_not_retired(self):
+        self.push.version = "2027.1.0"
+        self.obs.coordinator_observes = lambda _: True
+        await self.push.attach(self.coordinator)
+        self.assertEqual(self.push.status, "subscribed")
+        self.session.subscribe.assert_not_called()
+        await self.push.close()
+        self.coordinator._retire_debug_relation.assert_not_called()
+        self.obs.release_tap.assert_called_once()
+
+    async def test_future_calver_never_calls_private_adapter(self):
+        self.push.version = "2027.1.1"
+        await self.push.attach(self.coordinator)
+        self.assertEqual(self.push.status, "unsupported_version")
+        self.assertIsNone(self.push.bound)
+        self.obs.reserve_tap.assert_not_called()
+        self.session.subscribe.assert_not_called()
+
+    async def test_calver_session_replaced(self):
+        import asyncio
+        import threading
+        from unittest.mock import Mock
+        self.push.version = "2027.1.0"
+        self.tap = NS(items=[], dropped=0)
+        self.obs.reserve_tap.return_value = self.tap
+        self.obs._notify_cond = threading.Condition()
+        self.push.hass.data = {"localthings": {"synthetic": self.coordinator}}
+        await self.push.drain()
+        self.assertEqual(self.push.attach_count, 1)
+        old = self.session
+        new = NS(supports_observe=True, subscribe=Mock(), unsubscribe=Mock())
+        self.coordinator._session = new
+        await self.push.drain()
+        self.assertEqual(self.push.attach_count, 2)
+        new.subscribe.assert_called_once()
+        self.coordinator._retire_debug_relation.assert_awaited_once()
+        self.assertIs(self.push.bound[1], new)
+        await self.push.close()
+
+class RuntimeVersionTests(unittest.IsolatedAsyncioTestCase):
+    async def test_unknown_existing_direct_entry_cannot_read(self):
+        import asyncio
+        with tempfile.TemporaryDirectory() as path:
+            async def run(fn, *args):
+                return fn(*args)
+            hass = NS(config=NS(time_zone="UTC"), async_add_executor_job=run)
+            cfg = NS(data={"device":"synthetic", "experimental":True, "source":"direct"}, options={})
+            rt = runtime.Runtime(hass, cfg, "2027.1.1", "synthetic", Path(path)/"journal.sqlite3")
+            rt.reader.refresh = AsyncMock(side_effect=AssertionError("unexpected read"))
+            await rt.start()
+            await rt.update()
+            self.assertEqual(rt.reader.status, "unsupported_version")
+            rt.reader.refresh.assert_not_called()
+            self.assertIsNone(rt.power())
