@@ -1,11 +1,12 @@
-# Next candidate gates — 2027.1.0-alpha.1
+# Experimental prerelease gates — 2027.1.0-alpha.1
 
 - [x] Source review of official LocalThings 2027.1.0 vs v0.45.0 for the cached resource lookup, session and observe tap API.
 - [x] Local 101-test isolated regression suite.
-- [ ] New CI with actual HA Core / synthetic 2027.1.0 fixture.
-- [ ] Existing live TV entries resume reporting after upgrade, journal continuity checked.
+- [x] New CI with actual HA Core / synthetic 2027.1.0 fixture; HACS validator and hassfest passed.
+- [x] Existing live TV entries resume reporting after upgrade: one accepted fresh energy report each, journal continuity checked; no reported duplicates or rejections in the initial snapshot.
 - [ ] End-to-end HACS install; physical reference validation (stable-release gate).
-- [ ] Approval and publication of this candidate; no new public prerelease yet.
+- [x] Explicit owner approval of this candidate for experimental publication (2027-01-02).
+- [ ] Extended live observation, genuine reconnect, real-device fresh setup and verification of the published prerelease artifact after the release action.
 
 Historical checklist below refers only to the 0.1.0-alpha.9.2 release and does not authorize or certify this candidate.
 

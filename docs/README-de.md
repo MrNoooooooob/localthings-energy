@@ -10,8 +10,8 @@ Mit [LocalThings 2027.1.0](https://github.com/mbillow/localthings/releases/tag/2
 
 | LocalThings Energy | Status | LocalThings-Kompatibilität |
 |---|---|---|
-| [2027.1.0-alpha.1](https://github.com/MrNoooooooob/localthings-energy/pull/1) | Entwicklungskandidat, noch nicht veröffentlicht | 2027.1.0: CI bestanden; Push-Anmeldung und Erhalt der bisherigen Messdaten live bestätigt. Neue Energiewerte und längerer Stabilitätstest noch offen. |
-| [0.1.0-alpha.9.2](https://github.com/MrNoooooooob/localthings-energy/releases/tag/0.1.0-alpha.9.2) | Letzte veröffentlichte experimentelle Vorabversion | Ältere Adapterprofile 0.44.0 / 0.45.0; **nicht mit 2027.1.0 für Push/Direktabfrage kompatibel**. |
+| [2027.1.0-alpha.1](https://github.com/MrNoooooooob/localthings-energy/releases/tag/2027.1.0-alpha.1) | Experimentelle Vorabversion | 2027.1.0: CI bestanden; beide vorhandenen TV-Einträge empfangen neue Energiewerte und erhalten ihre Messhistorie. Längerer Stabilitätstest noch offen. |
+| [0.1.0-alpha.9.2](https://github.com/MrNoooooooob/localthings-energy/releases/tag/0.1.0-alpha.9.2) | Vorherige experimentelle Vorabversion | Ältere Adapterprofile 0.44.0 / 0.45.0; **nicht mit 2027.1.0 für Push/Direktabfrage kompatibel**. |
 
 Künftig wird die Kompatibilität für jede unterstützte LocalThings-Version einzeln geprüft. Die tatsächliche Neuinstallation über HACS und unabhängige Messvalidierung bleiben noch zu testen.
 
@@ -31,7 +31,7 @@ Künftig wird die Kompatibilität für jede unterstützte LocalThings-Version ei
 
 ## Installation
 
-1. Home Assistant ab 2026.12.4 (konservative Mindestversion; diese Version wurde real getestet), eingerichtet mit LocalThings. Wähle die zu deiner LocalThings-Version passende Energy-Vorabversion gemäß obiger Tabelle. Mit LocalThings 2027.1.0 bitte auf die Veröffentlichung der kompatiblen Energy-Alpha warten. [Kompatibilität](compatibility.md).
+1. Home Assistant ab 2026.12.4 (konservative Mindestversion; diese Version wurde real getestet), eingerichtet mit LocalThings. Wähle die zu deiner LocalThings-Version passende Energy-Vorabversion gemäß obiger Tabelle. Mit LocalThings 2027.1.0 die experimentelle Vorabversion `2027.1.0-alpha.1` auswählen. [Kompatibilität](compatibility.md).
 2. In HACS bei benutzerdefinierten Repositorys die Adresse `https://github.com/MrNoooooooob/localthings-energy` als **Integration** hinzufügen.
 3. Die als Vorabversion gekennzeichnete Alpha auswählen (ggf. Testversionen aktivieren) und herunterladen. Konfiguration prüfen und neu starten.
 4. Über den Einrichtungsassistenten die Fernseher einzeln ergänzen. Neue Einträge benötigen mehrere Meldungen, um das Intervall zu lernen.
@@ -63,7 +63,7 @@ Nur der Programmquellcode, Dokumentation, die öffentlichen Modellbezeichnungen 
 
 Die Diagramme zeigen historische Testergebnisse mit LocalThings 0.45.0 und Alpha 9.1 – anonymisierte technische Kennzahlen, keine privaten Verbrauchsverläufe oder geeichten Wattmessungen.
 
-**2027.1.0-alpha.1:** 101 isolierte Tests, die separate HA-Core-Testinstanz mit simulierten Adapterprofilen sowie HACS und Hassfest bestanden. Nach dem Upgrade haben sich zwei vorhandene TV-Einträge erfolgreich für Push angemeldet; ihre bisherige Messhistorie blieb erhalten. Neue Energiewerte und Langzeitstabilität werden noch geprüft.
+**2027.1.0-alpha.1:** 101 isolierte Tests, die separate HA-Core-Testinstanz mit simulierten Adapterprofilen sowie HACS und Hassfest bestanden. Nach dem Upgrade haben sich zwei vorhandene TV-Einträge erfolgreich für Push angemeldet; ihre bisherige Messhistorie blieb erhalten. Beide Einträge haben je eine neue Energiemeldung angenommen; ein nicht belastbarer Leistungsmittelwert wurde wegen der Update-Lücke korrekt unterdrückt. Langzeitstabilität, echte Wiederverbindung und unabhängige Messgenauigkeit bleiben offen.
 
 95 isolierte Tests bestanden (94 bisherige und ein neuer Regressionstest); der zweistündige Live-Lauf nach Upgrade/Neustart bezog sich auf Alpha 9.1. Eine spätere reine Statusabfrage bestätigte 23 gültige Meldungen seit dem Start, zwei empfangende Push-Kanäle und weiterhin null gemeldete Fehler. Eine Neuinstallation und der Assistent wurden im echten, separaten HA-Core mit simulierten LocalThings-Geräten erfolgreich geprüft. Erstkopplung eines echten TV, HACS-Download, echte Wiederverbindung nach Unterbrechung und unabhängige Messvalidierung bleiben offen. Andere Modellfamilien und Softwareversionen sind nicht garantiert. Bitte später nur anonymisierte Fehlerberichte oder freiwillige Modell-Kompatibilitätsberichte verwenden.
 

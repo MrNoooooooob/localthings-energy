@@ -15,7 +15,7 @@ LocalThings now uses [calendar versioning](https://github.com/mbillow/localthing
 
 | Energy version | Upstream LocalThings | Status |
 |---|---|---|
-| 2027.1.0-alpha.1 | 2027.1.0 | Development candidate: source reviewed; 101 isolated tests, fresh HA Core with synthetic adapters, HACS and hassfest passed. Two existing live Push entries attached successfully and retained their journals. New energy reports and extended stability pending. |
+| 2027.1.0-alpha.1 | 2027.1.0 | Experimental prerelease: source reviewed; 101 isolated tests, fresh HA Core with synthetic adapters, HACS and hassfest passed. Two existing live Push entries attached successfully, each accepted a fresh energy report and retained its journal. Extended stability, genuine reconnect and physical reference validation pending. |
 | 0.1.0-alpha.9.2 | 0.44.0 / 0.45.0 | Published experimental legacy profiles. Not compatible with LocalThings 2027.1.0 for Push/Direct. |
 
 The model table above is historical live evidence from the older LocalThings release. It does not imply validated energy accuracy under a later release.

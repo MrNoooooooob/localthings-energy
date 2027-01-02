@@ -206,7 +206,7 @@ for p in ROOT.rglob("*"):
 if args.publication or args.announcement:
     checklist = (ROOT / "docs" / "release-checklist.md").read_text()
     gates = ("PRIVATE_REVIEW", "PUBLIC_APPROVAL", "PRIVATE_CI", "FRESH_SETUP", "PROVENANCE")
-    require("- [x] Approval and publication of this candidate" in checklist, "New candidate release approval remains open")
+    require("- [x] Explicit owner approval of this candidate for experimental publication" in checklist, "New candidate release approval remains open")
     if args.announcement:
         gates += ("PUBLIC_HACS",)
     for gate in gates:
